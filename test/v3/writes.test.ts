@@ -78,6 +78,19 @@ describe('a new record', () => {
   });
 });
 
+describe('the stock of an item', () => {
+  it('is the exact sum of what the locations have', async () => {
+    const locations = [0.1, 0.2].map(count => ({
+      location_stock_on_hand: count,
+    }));
+    const { http } = mockHttp([
+      one('item', { item_id: '7', name: 'Flour', locations }),
+    ]);
+    const found = await items.get(callContext(http), id);
+    expect(found.ok && found.value.quantityOnHand).toBe('0.3');
+  });
+});
+
 describe('an item that was only sold', () => {
   it('is bought too, once it has a purchase', async () => {
     const item = one('item', {

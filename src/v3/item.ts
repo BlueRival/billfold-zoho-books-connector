@@ -13,6 +13,7 @@ import { Item } from '@billfold/server';
 import type { ItemCreate, ItemType, ItemUpdate } from '@billfold/server';
 import type { HandlerOf } from '@billfold/server/connector';
 import { z } from 'zod';
+import { sum } from './map/amount';
 import { given, numberTo } from './map/body';
 import type { Body } from './map/body';
 import {
@@ -25,6 +26,7 @@ import {
   metaOf,
   named,
   present,
+  withoutZeros,
 } from './map/common';
 import type { Mapped, Raw } from './map/common';
 import { each, readsOf } from './reads';
@@ -66,6 +68,9 @@ const typeOf = ({
   return product?.endsWith('service') === true ? 'service' : 'non_inventory';
 };
 
+// More digits than a stock has, and fewer than the small error of a sum of fractions.
+const DIGITS = 6;
+
 /** What all locations have, or nothing when none says it. */
 function stockOf({ locations }: Goods): string | undefined {
   const counts = (locations ?? []).flatMap(
@@ -73,7 +78,7 @@ function stockOf({ locations }: Goods): string | undefined {
   );
   return counts.length === 0
     ? undefined
-    : String(counts.reduce((total, count) => total + Number(count), 0));
+    : withoutZeros(sum(counts.map(Number)).toFixed(DIGITS));
 }
 
 const itemFrom = (goods: Goods): Mapped<Item> =>
