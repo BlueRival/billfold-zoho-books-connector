@@ -49,7 +49,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "@billfold/server": "0.0.68",
+    "@billfold/server": "0.0.73",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",

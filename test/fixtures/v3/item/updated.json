@@ -1,0 +1,110 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/items/",
+  "operation": "update",
+  "id": "5001",
+  "input": {
+    "name": "Bread",
+    "code": "BREAD",
+    "sales": {
+      "unitPrice": "4.5",
+      "accountId": "4100",
+      "taxRateId": "6001",
+      "description": "A loaf"
+    },
+    "purchase": {
+      "unitPrice": "2.25",
+      "accountId": "5000",
+      "description": "A loaf, from the mill"
+    },
+    "status": "active"
+  },
+  "request": {
+    "name": "Bread",
+    "sku": "BREAD",
+    "description": "A loaf",
+    "rate": 4.5,
+    "account_id": "4100",
+    "tax_id": "6001",
+    "purchase_description": "A loaf, from the mill",
+    "purchase_rate": 2.25,
+    "purchase_account_id": "5000",
+    "item_type": "sales_and_purchases",
+    "product_type": "goods"
+  },
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "item": {
+          "item_id": "5001",
+          "name": "Bread",
+          "status": "active",
+          "sku": "BREAD",
+          "description": "A loaf",
+          "rate": 4.5,
+          "account_id": "4100",
+          "tax_id": "6001",
+          "item_type": "sales_and_purchases",
+          "product_type": "goods",
+          "purchase_description": "A loaf, from the mill",
+          "purchase_rate": 2.25,
+          "purchase_account_id": "5000",
+          "created_time": "2026-01-02T09:30:00+0530",
+          "last_modified_time": "2026-01-03T10:00:00+0530"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success"
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "item": {
+        "item_id": "5001",
+        "name": "Bread",
+        "status": "active",
+        "sku": "BREAD",
+        "description": "A loaf",
+        "rate": 4.5,
+        "account_id": "4100",
+        "tax_id": "6001",
+        "item_type": "sales_and_purchases",
+        "product_type": "goods",
+        "purchase_description": "A loaf, from the mill",
+        "purchase_rate": 2.25,
+        "purchase_account_id": "5000",
+        "created_time": "2026-01-02T09:30:00+0530",
+        "last_modified_time": "2026-01-03T10:00:00+0530"
+      }
+    }
+  }
+}

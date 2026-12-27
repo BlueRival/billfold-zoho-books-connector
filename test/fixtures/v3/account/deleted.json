@@ -1,0 +1,16 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/chart-of-accounts/",
+  "operation": "delete",
+  "id": "4100",
+  "request": "",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success"
+    }
+  }
+}
