@@ -185,7 +185,14 @@ export const TAX_RATE = {
   ...UNTIMED,
   fields: readOnly(
     ['id', 'status', 'name', 'ratePercent'],
-    ['version', 'code', 'appliesTo', 'createdAt', 'updatedAt'],
+    [
+      'version',
+      'code',
+      'appliesTo',
+      'createdAt',
+      'updatedAt',
+      'reportedLikeId',
+    ],
   ),
 } as const;
 
@@ -380,6 +387,34 @@ export const BILL_PAYMENT = {
   ...POSTED,
   fields: paidFor('bill'),
 } as const;
+
+/** A refund takes no change either. It has no times. */
+const paidBack = (credit: string, payment: string) => ({
+  ...UNTIMED,
+  ...POSTED,
+  fields: written(
+    readOnly(
+      PAID_READ.filter(name => name !== 'createdAt' && name !== 'updatedAt'),
+      ['version', 'createdAt', 'updatedAt'],
+    ),
+    [
+      ['contactId', ON_CREATE],
+      ['date', ON_CREATE],
+      ['currency', ON_CREATE],
+      ['exchangeRate', CREATE_ONLY],
+      ['amount', ON_CREATE],
+      ['accountId', ON_CREATE],
+      ['reference', { ...CREATE_ONLY, ...text(100) }],
+      ['memo', CREATE_ONLY],
+      ['allocations', { ...ON_CREATE, maxItems: 1 }],
+      ['allocations.documentType', { ...ON_CREATE, values: [credit, payment] }],
+      ['allocations.documentId', ON_CREATE],
+      ['allocations.amount', ON_CREATE],
+    ],
+  ),
+});
+export const REFUND = paidBack('credit_note', 'payment');
+export const VENDOR_REFUND = paidBack('vendor_credit', 'bill_payment');
 
 export const JOURNAL_ENTRY = {
   ...READS,

@@ -49,7 +49,10 @@ export async function currencyIdOf(
  * Sends a write of a record that is new or was just read. So what is not found is a record that the body names,
  * and the write is rejected.
  */
-async function send(ctx: CallContext, asking: Write): Promise<Result<Raw>> {
+export async function send(
+  ctx: CallContext,
+  asking: Write,
+): Promise<Result<Raw>> {
   const sent = await ctx.http.json(write(ctx, asking), Raw);
   if (sent.ok) {
     return ok(sent.value.value);
@@ -177,7 +180,7 @@ export const changeOne =
   };
 
 export const deleteOf =
-  ({ path, type }: Source) =>
+  ({ path, type }: Pick<Source, 'path' | 'type'>) =>
   async (ctx: CallContext, id: string): Promise<Result<void>> => {
     if (!ID.test(id)) {
       return err(createError('not_found'));

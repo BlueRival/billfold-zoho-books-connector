@@ -22,6 +22,10 @@ https://www.zoho.com/books/api/v3/invoices/. `vendor.md` holds the facts.
 - A document is open while something is due, and closed when nothing is.
 - A document that comes back as a draft is put in the books with a second call, when it belongs there.
 - A payment is made with the mode `others`, since the unified payment does not say how it was paid. A failed payment is void.
+- A refund is a part of the credit note, payment, vendor credit or payment to a vendor that it pays back, so its id names both. The
+  refunds of credits are listed first, and then those of payments, which need a call for each payment that may have one.
+- The answer to a new refund of a payment is a list. The refunds of the payment are read first, and the one that was not there
+  is the new one.
 - A journal that waits for approval is a draft.
 - The ledger is read account by account. The home amount of a transaction in another currency comes from the journal of that
   transaction. A type of transaction without a unified name is `other`.
@@ -49,3 +53,7 @@ https://www.zoho.com/books/api/v3/invoices/. `vendor.md` holds the facts.
 15. Whether an empty text clears a field, and an address of empty texts an address.
 16. Whether the names of the scopes `settings`, `items`, `debitnotes` and `accountants` are enough for every call that is used.
 17. Whether a deleted option of a tag is still in the list.
+18. Whether a refund is read with its account and its exchange rate, and under which name each call answers it. The manual shows one
+    refund in one place and a list in another, and both are read.
+19. What a new tax needs outside the United States to reach the tax return, and which fields of a tax the list has. Until that is
+    known, tax rates are not written.

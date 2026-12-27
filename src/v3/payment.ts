@@ -29,10 +29,14 @@ interface Role {
   readonly isTimed: boolean;
 }
 
-/** The currencies by their ids. They are read only when a payment has no code. */
-async function codesOf(
+/** What a record says of its currency: the code, or only the id. */
+export const Priced = Paid.pick({ currency_id: true, currency_code: true });
+type Priced = z.infer<typeof Priced>;
+
+/** The currencies by their ids. They are read only when a record has no code. */
+export async function codesOf(
   ctx: CallContext,
-  page: readonly Paid[],
+  page: readonly Priced[],
 ): Promise<Result<ReadonlyMap<string, CurrencyCode>>> {
   if (page.every(({ currency_code: code }) => code !== undefined)) {
     return ok(new Map());

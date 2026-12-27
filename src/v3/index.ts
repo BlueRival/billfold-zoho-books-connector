@@ -17,10 +17,12 @@ import {
   JOURNAL_ENTRY,
   LEDGER_LINE,
   PAYMENT,
+  REFUND,
   TAX_RATE,
   TRACKING_CATEGORY,
   TRACKING_OPTION,
   VENDOR_CREDIT,
+  VENDOR_REFUND,
 } from './capabilities';
 import { classify } from './classify';
 import { company } from './company';
@@ -30,6 +32,7 @@ import { items } from './item';
 import { journalEntries } from './journal';
 import { ledger } from './ledger';
 import { billPayments, payments } from './payment';
+import { refunds, vendorRefunds } from './refund';
 import { taxRates } from './tax';
 import { trackingCategories, trackingOptions } from './tracking';
 
@@ -53,6 +56,8 @@ const CAPABILITIES: Adapter['capabilities'] = {
     bill: BILL,
     vendor_credit: VENDOR_CREDIT,
     bill_payment: BILL_PAYMENT,
+    refund: REFUND,
+    vendor_refund: VENDOR_REFUND,
     journal_entry: JOURNAL_ENTRY,
     ledger_line: LEDGER_LINE,
   },
@@ -90,6 +95,8 @@ export const adapterOf = (): Adapter => ({
     bill: bills,
     vendor_credit: vendorCredits,
     bill_payment: billPayments,
+    refund: refunds,
+    vendor_refund: vendorRefunds,
     journal_entry: journalEntries,
   },
   ledger,

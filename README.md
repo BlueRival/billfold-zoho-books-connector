@@ -82,7 +82,8 @@ Zoho's lists leave out fields: a page of 100 invoices takes 101 calls and about 
 - A contact is a customer or a vendor. Its country is a name, and its tax number is not read.
 - A new item has no stock. An item with stock is read, and its other fields can be changed.
 - Tax rates and reporting tags are only read. A reporting tag for locations or projects is a custom one.
-- Lists of items, customer payments, tax rates and tags cannot be asked for what changed since a time.
+- A refund pays back one credit or one payment, with its whole amount, and in its currency. It cannot be changed.
+- Lists of items, customer payments, refunds, tax rates and tags cannot be asked for what changed since a time.
 - A ledger line has no tracking. A transaction in another currency takes one more call, for its amount in the home currency.
 - The reports are computed from the ledger and the documents, on the accrual basis.
 - China, the United Kingdom and Singapore are missing: Zoho does not state both addresses of those data centers.

@@ -1,0 +1,16 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/credit-notes/",
+  "operation": "delete",
+  "id": "credit:9001:9701",
+  "request": "",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success"
+    }
+  }
+}

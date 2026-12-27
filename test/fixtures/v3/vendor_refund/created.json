@@ -1,0 +1,201 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/vendor-credits/",
+  "operation": "create",
+  "input": {
+    "contactId": "3001",
+    "date": "2026-01-22",
+    "currency": "EUR",
+    "exchangeRate": "1.1",
+    "amount": 2000,
+    "accountId": "1200",
+    "reference": "R-7",
+    "memo": "Paid back",
+    "allocations": [
+      {
+        "documentType": "vendor_credit",
+        "documentId": "9001",
+        "amount": 2000
+      }
+    ]
+  },
+  "request": {
+    "date": "2026-01-22",
+    "amount": 20,
+    "exchange_rate": 1.1,
+    "account_id": "1200",
+    "reference_number": "R-7",
+    "description": "Paid back"
+  },
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "vendor_credit": {
+          "vendor_credit_id": "9001",
+          "vendor_credit_number": "N-1",
+          "vendor_id": "3001",
+          "status": "open",
+          "date": "2026-01-02",
+          "reference_number": "PO-7",
+          "notes": "January",
+          "currency_id": "2",
+          "currency_code": "EUR",
+          "exchange_rate": 1.1,
+          "is_inclusive_tax": false,
+          "line_items": [
+            {
+              "line_item_id": "9101",
+              "item_id": "5001",
+              "name": "Bread",
+              "description": "Bread for January",
+              "rate": 50.0,
+              "quantity": 2,
+              "tax_id": "6001",
+              "item_total": 100.0,
+              "tags": [
+                {
+                  "tag_id": "8001",
+                  "tag_option_id": "8102",
+                  "tag_name": "Shop",
+                  "tag_option_name": "Harbor"
+                }
+              ],
+              "line_item_category": "line_item",
+              "account_id": "4100"
+            }
+          ],
+          "sub_total": 100.0,
+          "total": 110.0,
+          "balance": 60.0,
+          "taxes": [
+            {
+              "tax_name": "State tax",
+              "tax_amount": 10.0
+            }
+          ],
+          "created_time": "2026-01-02T09:30:00+0530",
+          "last_modified_time": "2026-01-03T10:00:00+0530",
+          "bills_credited": [
+            {
+              "vendor_credit_bill_id": "1",
+              "bill_id": "9009",
+              "date": "2026-01-20",
+              "amount": 50.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": 201,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "vendor_credit_refund": {
+          "vendor_credit_refund_id": "9701",
+          "vendor_credit_id": "9001",
+          "date": "2026-01-22",
+          "refund_mode": "cash",
+          "reference_number": "R-7",
+          "description": "Paid back",
+          "exchange_rate": 1.1,
+          "amount": 20.0,
+          "account_id": "1200"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "vendor_credit": {
+          "vendor_credit_id": "9001",
+          "vendor_credit_number": "N-1",
+          "vendor_id": "3001",
+          "status": "open",
+          "date": "2026-01-02",
+          "reference_number": "PO-7",
+          "notes": "January",
+          "currency_id": "2",
+          "currency_code": "EUR",
+          "exchange_rate": 1.1,
+          "is_inclusive_tax": false,
+          "line_items": [
+            {
+              "line_item_id": "9101",
+              "item_id": "5001",
+              "name": "Bread",
+              "description": "Bread for January",
+              "rate": 50.0,
+              "quantity": 2,
+              "tax_id": "6001",
+              "item_total": 100.0,
+              "tags": [
+                {
+                  "tag_id": "8001",
+                  "tag_option_id": "8102",
+                  "tag_name": "Shop",
+                  "tag_option_name": "Harbor"
+                }
+              ],
+              "line_item_category": "line_item",
+              "account_id": "4100"
+            }
+          ],
+          "sub_total": 100.0,
+          "total": 110.0,
+          "balance": 60.0,
+          "taxes": [
+            {
+              "tax_name": "State tax",
+              "tax_amount": 10.0
+            }
+          ],
+          "created_time": "2026-01-02T09:30:00+0530",
+          "last_modified_time": "2026-01-03T10:00:00+0530",
+          "bills_credited": [
+            {
+              "vendor_credit_bill_id": "1",
+              "bill_id": "9009",
+              "date": "2026-01-20",
+              "amount": 50.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "vendor_credit_refund": {
+        "vendor_credit_refund_id": "9701",
+        "vendor_credit_id": "9001",
+        "date": "2026-01-22",
+        "refund_mode": "cash",
+        "reference_number": "R-7",
+        "description": "Paid back",
+        "exchange_rate": 1.1,
+        "amount": 20.0,
+        "account_id": "1200"
+      }
+    }
+  }
+}
