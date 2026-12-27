@@ -1,0 +1,62 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/chart-of-accounts/",
+  "operation": "create",
+  "input": {
+    "name": "Bread sales",
+    "code": "4100",
+    "type": "income",
+    "parentId": "4000"
+  },
+  "request": {
+    "account_name": "Bread sales",
+    "account_code": "4100",
+    "account_type": "income",
+    "parent_account_id": "4000"
+  },
+  "before": [
+    {
+      "status": 201,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "chart_of_account": {
+          "account_id": "4100",
+          "account_name": "Bread sales",
+          "account_code": "4100",
+          "account_type": "income",
+          "is_active": true,
+          "parent_account_id": "4000",
+          "description": "All bread",
+          "currency_id": "1",
+          "created_time": "2026-01-02T09:30:00+0530",
+          "last_modified_time": "2026-01-03T10:00:00+0530"
+        }
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "chart_of_account": {
+        "account_id": "4100",
+        "account_name": "Bread sales",
+        "account_code": "4100",
+        "account_type": "income",
+        "is_active": true,
+        "parent_account_id": "4000",
+        "description": "All bread",
+        "currency_id": "1",
+        "created_time": "2026-01-02T09:30:00+0530",
+        "last_modified_time": "2026-01-03T10:00:00+0530"
+      }
+    }
+  }
+}

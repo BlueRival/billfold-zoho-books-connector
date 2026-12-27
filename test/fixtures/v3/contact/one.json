@@ -1,0 +1,59 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/contacts/",
+  "operation": "get",
+  "id": "3001",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "contact": {
+        "contact_id": "3001",
+        "contact_name": "Alpine Cafe",
+        "company_name": "Alpine Cafe Ltd",
+        "contact_type": "customer",
+        "contact_number": "ALP-1",
+        "status": "active",
+        "website": "https://alpine.test",
+        "currency_id": "1",
+        "currency_code": "USD",
+        "billing_address": {
+          "attention": "",
+          "address": "1 Mill Lane",
+          "street2": "Unit 2",
+          "city": "Leeds",
+          "state": "West Yorkshire",
+          "zip": "LS1 1AA",
+          "country": "United Kingdom",
+          "phone": ""
+        },
+        "shipping_address": {
+          "attention": "",
+          "address": "2 Mill Lane",
+          "street2": "Unit 2",
+          "city": "Leeds",
+          "state": "West Yorkshire",
+          "zip": "LS1 1AA",
+          "country": "United Kingdom",
+          "phone": ""
+        },
+        "contact_persons": [
+          {
+            "contact_person_id": "3101",
+            "first_name": "Ada",
+            "last_name": "Miller",
+            "email": "orders@alpine.test",
+            "phone": "0113 000 0000",
+            "mobile": "",
+            "is_primary_contact": true
+          }
+        ],
+        "created_time": "2026-01-02T09:30:00+0530",
+        "last_modified_time": "2026-01-03T10:00:00+0530"
+      }
+    }
+  }
+}

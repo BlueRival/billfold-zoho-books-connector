@@ -1,0 +1,15 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/oauth/",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "access_token": "access-2",
+      "api_domain": "https://www.zohoapis.eu",
+      "token_type": "Bearer",
+      "expires_in": 3600
+    }
+  }
+}

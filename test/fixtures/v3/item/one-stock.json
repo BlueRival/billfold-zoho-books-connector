@@ -1,0 +1,42 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/items/",
+  "operation": "get",
+  "id": "5002",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "item": {
+        "item_id": "5002",
+        "name": "Bread",
+        "status": "active",
+        "sku": "BREAD",
+        "description": "A loaf",
+        "rate": 4.5,
+        "account_id": "4100",
+        "tax_id": "6001",
+        "item_type": "inventory",
+        "product_type": "goods",
+        "purchase_description": "A loaf, from the mill",
+        "purchase_rate": 2.25,
+        "purchase_account_id": "5000",
+        "created_time": "2026-01-02T09:30:00+0530",
+        "last_modified_time": "2026-01-03T10:00:00+0530",
+        "locations": [
+          {
+            "location_id": "1",
+            "location_stock_on_hand": "10"
+          },
+          {
+            "location_id": "2",
+            "location_stock_on_hand": 2.5
+          }
+        ]
+      }
+    }
+  }
+}

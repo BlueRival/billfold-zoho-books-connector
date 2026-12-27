@@ -1,0 +1,128 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/chart-of-accounts/",
+  "operation": "list",
+  "input": {
+    "from": "2026-01-01",
+    "to": "2026-01-31",
+    "accountIds": ["4100"]
+  },
+  "complete": true,
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "transactions": [
+          {
+            "categorized_transaction_id": "9801",
+            "transaction_type": "journal",
+            "transaction_id": "9701",
+            "transaction_date": "2026-01-31",
+            "account_id": "4100",
+            "customer_id": "3001",
+            "description": "Flour",
+            "entry_number": "12",
+            "currency_id": "2",
+            "currency_code": "EUR",
+            "debit_or_credit": "credit",
+            "debit_amount": "",
+            "credit_amount": 100.0
+          }
+        ],
+        "page_context": {
+          "page": 1,
+          "per_page": 100,
+          "has_more_page": false
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "currencies": [
+          {
+            "currency_id": "1",
+            "currency_code": "USD",
+            "is_base_currency": true
+          },
+          {
+            "currency_id": "2",
+            "currency_code": "EUR",
+            "is_base_currency": false
+          }
+        ],
+        "page_context": {
+          "page": 1,
+          "per_page": 100,
+          "has_more_page": false
+        }
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "journal": {
+        "journal_id": "9701",
+        "entry_number": "12",
+        "reference_number": "",
+        "notes": "Correction",
+        "currency_id": "2",
+        "currency_code": "EUR",
+        "exchange_rate": 1.1,
+        "journal_date": "2026-01-31",
+        "line_items": [
+          {
+            "line_id": "1",
+            "account_id": "5000",
+            "customer_id": "3001",
+            "description": "Flour",
+            "debit_or_credit": "debit",
+            "amount": 100.0,
+            "bcy_amount": 110.0,
+            "tax_id": "6001",
+            "tags": [
+              {
+                "tag_id": "8001",
+                "tag_option_id": "8102"
+              }
+            ]
+          },
+          {
+            "line_id": "2",
+            "account_id": "4100",
+            "customer_id": "3001",
+            "description": "Flour",
+            "debit_or_credit": "credit",
+            "amount": 100.0,
+            "bcy_amount": 110.0,
+            "tax_id": "6001",
+            "tags": [
+              {
+                "tag_id": "8001",
+                "tag_option_id": "8102"
+              }
+            ]
+          }
+        ],
+        "status": "published",
+        "created_time": "2026-01-02T09:30:00+0530",
+        "last_modified_time": "2026-01-03T10:00:00+0530"
+      }
+    }
+  }
+}

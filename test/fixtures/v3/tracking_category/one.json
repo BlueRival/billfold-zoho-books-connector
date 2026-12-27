@@ -1,0 +1,23 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/reporting-tags/",
+  "operation": "get",
+  "id": "8001",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "reporting_tags": [
+        {
+          "tag_id": "8001",
+          "tag_name": "Shop",
+          "is_active": true,
+          "is_class": false
+        }
+      ]
+    }
+  }
+}

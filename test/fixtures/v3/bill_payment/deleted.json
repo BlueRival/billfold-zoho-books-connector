@@ -1,0 +1,16 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/vendor-payments/",
+  "operation": "delete",
+  "id": "9501",
+  "request": "",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success"
+    }
+  }
+}

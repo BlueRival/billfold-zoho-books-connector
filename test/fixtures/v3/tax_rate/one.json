@@ -1,0 +1,28 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/taxes/",
+  "operation": "get",
+  "id": "6001",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "taxes": [
+        {
+          "tax_id": "6001",
+          "tax_name": "State tax",
+          "tax_percentage": 10.5,
+          "tax_type": "tax"
+        }
+      ],
+      "page_context": {
+        "page": 1,
+        "per_page": 100,
+        "has_more_page": false
+      }
+    }
+  }
+}

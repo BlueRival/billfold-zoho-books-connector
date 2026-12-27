@@ -1,0 +1,55 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/reporting-tags/",
+  "operation": "get",
+  "id": "8102",
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "reporting_tags": [
+          {
+            "tag_id": "8001",
+            "tag_name": "Shop",
+            "is_active": true,
+            "is_class": false
+          }
+        ]
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "options": [
+        {
+          "option_id": "8101",
+          "option_name": "North",
+          "is_active": true,
+          "children": [
+            {
+              "option_id": "8102",
+              "option_name": "Harbor",
+              "is_active": true,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "page_context": {
+        "page": 1,
+        "per_page": 100,
+        "has_more_page": false
+      }
+    }
+  }
+}

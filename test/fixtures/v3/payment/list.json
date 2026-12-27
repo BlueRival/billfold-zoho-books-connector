@@ -1,0 +1,74 @@
+{
+  "source": "https://www.zoho.com/books/api/v3/customer-payments/",
+  "operation": "list",
+  "complete": true,
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8"
+      },
+      "body": {
+        "code": 0,
+        "message": "success",
+        "customer_payments": [
+          {
+            "payment_id": "9501",
+            "payment_mode": "check",
+            "amount": 60.0,
+            "date": "2026-01-20",
+            "reference_number": "1567",
+            "description": "January",
+            "customer_id": "3001",
+            "account_id": "1200",
+            "exchange_rate": 1.1,
+            "currency_id": "2",
+            "created_time": "2026-01-02T09:30:00+0530",
+            "last_modified_time": "2026-01-03T10:00:00+0530",
+            "currency_code": "EUR",
+            "status": "success",
+            "amount_refunded": 0
+          }
+        ],
+        "page_context": {
+          "page": 1,
+          "per_page": 100,
+          "has_more_page": false
+        }
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "code": 0,
+      "message": "success",
+      "payment": {
+        "payment_id": "9501",
+        "payment_mode": "check",
+        "amount": 60.0,
+        "date": "2026-01-20",
+        "reference_number": "1567",
+        "description": "January",
+        "customer_id": "3001",
+        "account_id": "1200",
+        "exchange_rate": 1.1,
+        "invoices": [
+          {
+            "invoice_id": "9001",
+            "amount_applied": 50.0
+          }
+        ],
+        "currency_id": "2",
+        "created_time": "2026-01-02T09:30:00+0530",
+        "last_modified_time": "2026-01-03T10:00:00+0530",
+        "currency_code": "EUR",
+        "status": "success",
+        "amount_refunded": 0
+      }
+    }
+  }
+}
