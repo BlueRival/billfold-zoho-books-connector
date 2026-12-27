@@ -14,6 +14,7 @@ https://www.zoho.com/books/api/v3/invoices/. `vendor.md` holds the facts.
   is left out.
 - A change sends the whole record again, with the change in it. The manual does not say what happens to a field that is left out.
 - A contact is a customer or a vendor. The names, the email address and the phone number are those of the primary contact person.
+  The mobile number is read when there is no phone number, so clearing the phone clears both.
 - An item with `inventory` is one with stock. The unified item cannot name the account of a stock, so none is made here.
 - A tax and a group of taxes are both tax rates. Both are always active.
 - A reporting tag is a tracking category: the class of the organization is `class`, and any other is `custom`.

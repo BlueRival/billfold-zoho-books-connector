@@ -195,6 +195,20 @@ describe('a contact', () => {
     expect(sent).toHaveLength(1);
   });
 
+  it('has no phone at all after its phone is cleared', async () => {
+    const ada = { mobile: '555', is_primary_contact: true };
+    const { http, sent } = mockHttp([
+      party({ contact_persons: [ada] }),
+      DONE,
+      party(),
+    ]);
+    const input = ContactUpdate.parse({ phone: '' });
+    await contacts.update(callContext(http), id, input);
+    expect(requests(sent)[1]?.[1]).toMatchObject({
+      contact_persons: [{ phone: '', mobile: '' }],
+    });
+  });
+
   it('gets its first person with a change', async () => {
     const { http, sent } = mockHttp([party(), DONE, party()]);
     const input = ContactUpdate.parse({ firstName: 'Ada' });

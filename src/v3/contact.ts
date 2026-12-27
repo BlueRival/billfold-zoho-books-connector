@@ -241,6 +241,8 @@ const personTo = (fields: ContactUpdate): Body =>
     last_name: fields.lastName,
     email: fields.email,
     phone: fields.phone,
+    // The mobile number is read when there is no phone, so it is cleared too.
+    mobile: fields.phone === '' ? '' : undefined,
   });
 
 const isPrimary = (person: Raw): boolean =>
