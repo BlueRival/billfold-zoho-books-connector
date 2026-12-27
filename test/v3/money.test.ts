@@ -164,9 +164,9 @@ describe('a journal', () => {
     ['is in the books already', { post: false }, [PUBLISHED], 'unsupported'],
     ['refuses the change', { memo: 'x' }, [PUBLISHED, DOWN], 'unavailable'],
     [
-      'cannot be read',
-      { memo: 'x' },
-      [journal({ currency_code: '' }), journal({ currency_code: '' })],
+      'cannot be read, so it is not published',
+      { post: true },
+      [journal({ currency_code: '' })],
       'response_invalid',
     ],
   ])('that %s', async (_name, changes, answers, code) => {

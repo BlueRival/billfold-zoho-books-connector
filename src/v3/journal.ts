@@ -6,8 +6,12 @@
 
 import { JournalEntry } from '@billfold/server';
 import type { JournalEntryCreate, JournalEntryUpdate } from '@billfold/server';
-import { ok } from '@billfold/server/connector';
-import type { CallContext, HandlerOf } from '@billfold/server/connector';
+import { createError, err, ok } from '@billfold/server/connector';
+import type {
+  CallContext,
+  HandlerOf,
+  Result,
+} from '@billfold/server/connector';
 import { Journal, entryFrom, entryTo } from './map/journal';
 import type { Body } from './map/body';
 import type { Raw } from './map/common';
@@ -66,10 +70,40 @@ async function create(ctx: CallContext, input: JournalEntryCreate) {
   return posted.ok ? await getOf(JOURNALS)(ctx, id) : posted;
 }
 
-/** What a change sends over what the entry has. */
-function changesTo(now: Raw, changes: JournalEntryUpdate): Body {
-  const journal = Journal.safeParse(now).data;
-  return journal === undefined ? {} : entryTo(changes, journal.currency_code);
+/** What a change sends over what the entry has. An entry that cannot be read is not changed. */
+function changesTo(now: Raw, changes: JournalEntryUpdate): Result<Body> {
+  const { data: journal } = Journal.safeParse(now);
+  return journal === undefined
+    ? err(createError('response_invalid'))
+    : ok(entryTo(changes, journal.currency_code));
+}
+
+const isPosted = (now: Raw): boolean => now['status'] === 'published';
+
+interface Change {
+  readonly id: string;
+  readonly now: Raw;
+  readonly changes: JournalEntryUpdate;
+}
+
+/** Sends the changes of an entry that was just read, and publishes it when it is to be in the books. */
+async function changed(
+  ctx: CallContext,
+  { id, now, changes }: Change,
+): Promise<Result<undefined>> {
+  const body = changesTo(now, changes);
+  if (!body.ok) {
+    return body;
+  }
+  const sent = await change(ctx, SOURCE, {
+    id,
+    now,
+    names: AGAIN,
+    body: body.value,
+  });
+  return sent.ok && changes.post === true && !isPosted(now)
+    ? await act(ctx, SOURCE, { id, action: PUBLISH })
+    : sent;
 }
 
 const update =
@@ -79,21 +113,10 @@ const update =
     if (!now.ok) {
       return now;
     }
-    const isPosted = now.value['status'] === 'published';
-    if (changes.post === false && isPosted) {
+    if (changes.post === false && isPosted(now.value)) {
       return refused('post', 'An entry in the books cannot be a draft again.');
     }
-    const changed = await change(ctx, SOURCE, {
-      id,
-      now: now.value,
-      names: AGAIN,
-      body: changesTo(now.value, changes),
-    });
-    const isLeaving = changes.post === true && !isPosted;
-    const done =
-      changed.ok && isLeaving
-        ? await act(ctx, SOURCE, { id, action: PUBLISH })
-        : changed;
+    const done = await changed(ctx, { id, now: now.value, changes });
     return done.ok ? await getOf(JOURNALS)(ctx, id) : done;
   };
 
