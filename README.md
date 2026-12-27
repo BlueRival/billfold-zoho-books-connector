@@ -10,8 +10,8 @@
 [Documentation](https://bluerival.com/oss/billfold/zoho-books) | [Change log](https://github.com/BlueRival/billfold-zoho-books-connector/blob/main/CHANGELOG.md)
 
 This is the Zoho Books connector for [Billfold](https://bluerival.com/oss/billfold). **It is in work, and it is not on npm yet.**
-It was written from Zoho's published manual and tested with mocked answers only. It is released once it has passed the client
-suite of Billfold on a real organization. Billfold is not affiliated with or endorsed by Zoho.
+It was written from Zoho's published manual and tested with mocked answers only. It is released once a trial organization has answered
+what the documentation leaves out. Billfold is not affiliated with or endorsed by Zoho.
 
 - **One export:** the package gives you `zohoBooks`, which you pass to the functions of `@billfold/server`.
 - **Several organizations:** one sign-in reaches every organization of the user, in any of 8 data centers of Zoho.
