@@ -330,14 +330,16 @@ describe('a change of an invoice', () => {
     expect(codeOf(changed)).toBe(code);
   });
 
-  it('that has no lines of its own sends none', async () => {
-    const { sent } = await updateWith({ memo: 'x' }, [
-      invoiceOf({ line_items: null }),
-      DONE,
-      invoiceOf(),
-    ]);
-    expect(requests(sent)[1]?.[1]).toMatchObject({ line_items: [] });
-  });
+  it.each([{ memo: 'x' }, { post: true }])(
+    'sends nothing when the lines cannot be read, with %o',
+    async changes => {
+      const { changed, sent } = await updateWith(changes, [
+        invoiceOf({ status: 'draft', line_items: null }),
+      ]);
+      expect(codeOf(changed)).toBe('response_invalid');
+      expect(sent).toHaveLength(1);
+    },
+  );
 });
 
 describe('a void', () => {

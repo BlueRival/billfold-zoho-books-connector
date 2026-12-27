@@ -144,6 +144,32 @@ export async function rawOf(
     : ok(record);
 }
 
+/** A record that is about to be changed. */
+export interface Now<V> {
+  /** As the API gives it. */
+  readonly raw: Raw;
+  readonly record: V;
+}
+
+/**
+ * Reads a record before a change of it. A change sends again what the record has, so one that cannot be read
+ * completely is not changed.
+ */
+export async function nowOf<V, R>(
+  ctx: CallContext,
+  { source, schema }: Target<V, R>,
+  id: string,
+): Promise<Result<Now<V>>> {
+  const raw = await rawOf(ctx, source, id);
+  if (!raw.ok) {
+    return raw;
+  }
+  const record = schema.safeParse(raw.value);
+  return record.success
+    ? ok({ raw: raw.value, record: record.data })
+    : err(createError('response_invalid'));
+}
+
 // As many calls at the same time as the smallest plan allows.
 const AT_ONCE = 5;
 

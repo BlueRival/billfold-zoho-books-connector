@@ -14,7 +14,7 @@ import type {
   InvoiceCreate,
   InvoiceUpdate,
 } from '@billfold/server';
-import { createError, err, ok } from '@billfold/server/connector';
+import { ok } from '@billfold/server/connector';
 import type { CallContext, Result } from '@billfold/server/connector';
 import { given, numberTo } from './map/body';
 import type { Body } from './map/body';
@@ -29,8 +29,8 @@ import {
 } from './map/document-body';
 import type { LineFault } from './map/document-body';
 import type { Query } from './request';
-import { getOf, rawOf } from './reads';
-import type { Get, Source, Target } from './reads';
+import { getOf, nowOf, rawOf } from './reads';
+import type { Get, Now, Source, Target } from './reads';
 import { act, change, currencyIdOf, deleteOf, make, refused } from './writes';
 
 /** What is special about one type of document. */
@@ -155,23 +155,16 @@ async function create<R>(
 const isDraft = (record: Raw): boolean => record['status'] === 'draft';
 
 /** All that a change sends over what the document has, or nothing when nothing changes. */
-function changesTo<R>(
-  { kind, target }: Writing<R>,
-  now: Raw,
-  changes: Fields,
-): Result<Body> {
-  const head = headTo(kind.names, changes);
+function changesTo(names: Names, { now, changes }: Change): Result<Body> {
+  const { raw, record } = now;
+  const head = headTo(names, changes);
   if (changes.lines === undefined) {
     return ok(
-      Object.keys(head).length === 0 ? {} : { ...linesAgain(now), ...head },
+      Object.keys(head).length === 0 ? {} : { ...linesAgain(raw), ...head },
     );
   }
-  const { data: document } = target.schema.safeParse(now);
-  if (document === undefined) {
-    return err(createError('response_invalid'));
-  }
-  const lines = linesTo(changes.lines, changes, document.currency_code);
-  return lines.ok ? ok({ ...noExtras(now), ...head, ...lines.value }) : lines;
+  const lines = linesTo(changes.lines, changes, record.currency_code);
+  return lines.ok ? ok({ ...noExtras(raw), ...head, ...lines.value }) : lines;
 }
 
 // The day on which it is due comes from the terms, unless a change names it.
@@ -179,48 +172,53 @@ const TERMS = ['payment_terms', 'payment_terms_label'];
 const HEAD_WITHOUT_TERMS = HEAD.filter(name => !TERMS.includes(name));
 
 /** Sends the changes of a document that was just read. */
-async function changed<R>(
+async function changed(
   ctx: CallContext,
-  writing: Writing<R>,
-  { id, now, changes }: Change,
+  kind: Kind,
+  asked: Change,
 ): Promise<Result<undefined>> {
-  const { source, post } = writing.kind;
-  const body = changesTo(writing, now, changes);
+  const { source, names, post } = kind;
+  const { id, now, changes } = asked;
+  const body = changesTo(names, asked);
   if (!body.ok) {
     return body;
   }
   const sent = await change(ctx, source, {
     id,
-    now,
+    now: now.raw,
     names: changes.dueDate === undefined ? HEAD : HEAD_WITHOUT_TERMS,
     body: body.value,
-    query: numberQuery(writing.kind, changes),
+    query: numberQuery(kind, changes),
   });
-  return sent.ok && changes.post === true && isDraft(now)
+  return sent.ok && changes.post === true && isDraft(now.raw)
     ? await act(ctx, source, { id, action: post })
     : sent;
 }
 
 interface Change {
   readonly id: string;
-  readonly now: Raw;
+  readonly now: Now<Document>;
   readonly changes: Fields;
 }
 
 const update =
   <R>(writing: Writing<R>, changes: Fields): Get<R> =>
   async (ctx, id) => {
-    const now = await rawOf(ctx, writing.kind.source, id);
+    const now = await nowOf(ctx, writing.target, id);
     if (!now.ok) {
       return now;
     }
-    if (changes.post === false && !isDraft(now.value)) {
+    if (changes.post === false && !isDraft(now.value.raw)) {
       return refused(
         'post',
         'A document in the books cannot be a draft again.',
       );
     }
-    const done = await changed(ctx, writing, { id, now: now.value, changes });
+    const done = await changed(ctx, writing.kind, {
+      id,
+      now: now.value,
+      changes,
+    });
     return done.ok ? await getOf(writing.target)(ctx, id) : done;
   };
 

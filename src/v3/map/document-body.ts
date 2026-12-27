@@ -132,11 +132,11 @@ const LINE = [
   'line_item_category',
 ];
 
-/** The lines that a document has now. */
+const Lines = z.array(Raw).readonly();
+
+/** The lines that a document has now, which was read completely. */
 export const linesAgain = (now: Raw): Body => ({
-  line_items: (z.array(Raw).safeParse(now['line_items']).data ?? []).map(line =>
-    again(line, LINE),
-  ),
+  line_items: Lines.parse(now['line_items']).map(line => again(line, LINE)),
 });
 
 // They are read as lines, so new lines take their place.

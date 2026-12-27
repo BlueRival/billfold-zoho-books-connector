@@ -174,6 +174,14 @@ describe('a contact', () => {
     });
   });
 
+  it('is not changed when its people cannot be read', async () => {
+    const { http, sent } = mockHttp([party({ contact_persons: 'Bo' })]);
+    const input = ContactUpdate.parse({ firstName: 'Ada' });
+    const changed = await contacts.update(callContext(http), id, input);
+    expect(codeOf(changed)).toBe('response_invalid');
+    expect(sent).toHaveLength(1);
+  });
+
   it('gets its first person with a change', async () => {
     const { http, sent } = mockHttp([party(), DONE, party()]);
     const input = ContactUpdate.parse({ firstName: 'Ada' });

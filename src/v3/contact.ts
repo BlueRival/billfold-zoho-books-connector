@@ -246,9 +246,11 @@ const personTo = (fields: ContactUpdate): Body =>
 const isPrimary = (person: Raw): boolean =>
   person['is_primary_contact'] === true;
 
+const Persons = z.array(Raw).readonly().nullish();
+
 /** Everyone the contact has, with the changes in the primary one. */
 function personsTo(now: Raw, changes: Body): JsonValue {
-  const persons = z.array(Raw).safeParse(now['contact_persons']).data ?? [];
+  const persons = Persons.parse(now['contact_persons']) ?? [];
   const others = persons.filter(one => !isPrimary(one));
   return [
     {

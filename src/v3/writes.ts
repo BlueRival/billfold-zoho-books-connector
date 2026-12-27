@@ -11,7 +11,7 @@ import type { CallContext, Result } from '@billfold/server/connector';
 import { Id, Raw } from './map/common';
 import { again } from './map/body';
 import type { Body } from './map/body';
-import { ID, getOf, rawOf } from './reads';
+import { ID, getOf, nowOf } from './reads';
 import type { Get, Source, Target } from './reads';
 import { currenciesOf } from './currency';
 import { write } from './request';
@@ -156,15 +156,15 @@ export const changeOne =
   <V, R>(target: Target<V, R>, { body, names, status }: Kept): Get<R> =>
   async (ctx, id) => {
     const { source } = target;
-    const now = await rawOf(ctx, source, id);
+    const now = await nowOf(ctx, target, id);
     if (!now.ok) {
       return now;
     }
     const changed = await change(ctx, source, {
       id,
-      now: now.value,
+      now: now.value.raw,
       names,
-      body: typeof body === 'function' ? body(now.value) : body,
+      body: typeof body === 'function' ? body(now.value.raw) : body,
     });
     const done =
       changed.ok && status !== undefined

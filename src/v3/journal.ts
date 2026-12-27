@@ -6,17 +6,16 @@
 
 import { JournalEntry } from '@billfold/server';
 import type { JournalEntryCreate, JournalEntryUpdate } from '@billfold/server';
-import { createError, err, ok } from '@billfold/server/connector';
+import { ok } from '@billfold/server/connector';
 import type {
   CallContext,
   HandlerOf,
   Result,
 } from '@billfold/server/connector';
 import { Journal, entryFrom, entryTo } from './map/journal';
-import type { Body } from './map/body';
 import type { Raw } from './map/common';
-import { each, getOf, rawOf, readsOf } from './reads';
-import type { Get, Target } from './reads';
+import { each, getOf, nowOf, readsOf } from './reads';
+import type { Get, Now, Target } from './reads';
 import { act, change, currencyIdOf, deleteOf, make, refused } from './writes';
 
 const JOURNALS: Target<Journal, JournalEntry> = {
@@ -70,19 +69,11 @@ async function create(ctx: CallContext, input: JournalEntryCreate) {
   return posted.ok ? await getOf(JOURNALS)(ctx, id) : posted;
 }
 
-/** What a change sends over what the entry has. An entry that cannot be read is not changed. */
-function changesTo(now: Raw, changes: JournalEntryUpdate): Result<Body> {
-  const { data: journal } = Journal.safeParse(now);
-  return journal === undefined
-    ? err(createError('response_invalid'))
-    : ok(entryTo(changes, journal.currency_code));
-}
-
 const isPosted = (now: Raw): boolean => now['status'] === 'published';
 
 interface Change {
   readonly id: string;
-  readonly now: Raw;
+  readonly now: Now<Journal>;
   readonly changes: JournalEntryUpdate;
 }
 
@@ -91,17 +82,13 @@ async function changed(
   ctx: CallContext,
   { id, now, changes }: Change,
 ): Promise<Result<undefined>> {
-  const body = changesTo(now, changes);
-  if (!body.ok) {
-    return body;
-  }
   const sent = await change(ctx, SOURCE, {
     id,
-    now,
+    now: now.raw,
     names: AGAIN,
-    body: body.value,
+    body: entryTo(changes, now.record.currency_code),
   });
-  return sent.ok && changes.post === true && !isPosted(now)
+  return sent.ok && changes.post === true && !isPosted(now.raw)
     ? await act(ctx, SOURCE, { id, action: PUBLISH })
     : sent;
 }
@@ -109,11 +96,11 @@ async function changed(
 const update =
   (changes: JournalEntryUpdate): Get<JournalEntry> =>
   async (ctx, id) => {
-    const now = await rawOf(ctx, SOURCE, id);
+    const now = await nowOf(ctx, JOURNALS, id);
     if (!now.ok) {
       return now;
     }
-    if (changes.post === false && isPosted(now.value)) {
+    if (changes.post === false && isPosted(now.value.raw)) {
       return refused('post', 'An entry in the books cannot be a draft again.');
     }
     const done = await changed(ctx, { id, now: now.value, changes });
