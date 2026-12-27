@@ -362,7 +362,7 @@ const PAID_READ = [
 
 /** A payment does not change once it is made: the unified model has no change of one. */
 const paidFor = (document: 'invoice' | 'bill') =>
-  written(readOnly(PAID_READ, ['version']), [
+  written(readOnly(PAID_READ, ['version', 'allocations.date']), [
     ['contactId', ON_CREATE],
     ['date', ON_CREATE],
     ['currency', ON_CREATE],

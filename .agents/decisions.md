@@ -57,3 +57,5 @@ https://www.zoho.com/books/api/v3/invoices/. `vendor.md` holds the facts.
     refund in one place and a list in another, and both are read.
 19. What a new tax needs outside the United States to reach the tax return, and which fields of a tax the list has. Until that is
     known, tax rates are not written.
+20. The day on which a payment was used for a document after its own day. The pages of payments name none, so the aged reports are
+    made for today only (issue 15).
