@@ -99,4 +99,6 @@ Report a vulnerability privately as described in [SECURITY.md](https://github.co
 
 ## License
 
-MIT. See [LICENSE](https://github.com/BlueRival/billfold-zoho-books-connector/blob/main/LICENSE).
+Apache License 2.0. If you need a different license, write to oss@bluerival.com and we will discuss the details.
+
+See [LICENSE](https://github.com/BlueRival/billfold-zoho-books-connector/blob/main/LICENSE) and [NOTICE](https://github.com/BlueRival/billfold-zoho-books-connector/blob/main/NOTICE).
