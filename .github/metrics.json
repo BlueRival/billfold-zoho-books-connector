@@ -1,11 +1,11 @@
 {
   "coverage": {
-    "lines": 100,
-    "branches": 100,
+    "lines": 99.69,
+    "branches": 99.02,
     "functions": 100,
-    "statements": 100
+    "statements": 99.7
   },
-  "testSeconds": 0,
+  "testSeconds": 1.5,
   "lintWarnings": 0,
   "vulnerabilities": 0
 }
